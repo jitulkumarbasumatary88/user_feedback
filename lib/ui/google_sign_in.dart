@@ -48,6 +48,7 @@ class GoogleSignIn extends StatelessWidget {
                     if (state is AuthSuccess) {
                       AppRoutes.toUserDetail(context);
                     } else if (state is AuthFailure) {
+                      ScaffoldMessenger.of(context).clearSnackBars();
                       ScaffoldMessenger.of(context)
                           .showSnackBar(SnackBar(content: Text(state.message)));
                     }

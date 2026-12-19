@@ -132,6 +132,7 @@ class _UserDetailState extends State<UserDetail> {
                 lastNameController.text.trim().isEmpty ||
                 phoneNumberController.text.trim().length < 10 ||
                 !emailController.text.trim().contains('@')) {
+              ScaffoldMessenger.of(context).clearSnackBars();
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
                   content: Text(

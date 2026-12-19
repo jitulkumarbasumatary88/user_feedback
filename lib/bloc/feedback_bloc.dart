@@ -22,6 +22,8 @@ class FeedbackBloc extends Bloc<FeedbackEvent, FeedbackState> {
           lastName: event.lastName,
           phone: event.phone,
           email: event.email,
+          isLoading: false,
+          isSuccess: false,
         ),
       );
     });
@@ -31,6 +33,7 @@ class FeedbackBloc extends Bloc<FeedbackEvent, FeedbackState> {
     });
 
     on<SubmitFeedback>((event, emit) async {
+      if (state.isLoading) return;
       emit(state.copyWith(isLoading: true, isSuccess: false));
       try {
         final device = await _storage.getDeviceInfo();
@@ -59,6 +62,7 @@ class FeedbackBloc extends Bloc<FeedbackEvent, FeedbackState> {
     });
 
     on<ExportCsvRequested>((event, emit) async {
+      if (state.isLoading) return;
       emit(state.copyWith(isLoading: true));
       try {
         final verified = await _storage.authenticateOwner();

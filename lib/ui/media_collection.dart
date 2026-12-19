@@ -127,6 +127,7 @@ class _MediaCollectionState extends State<MediaCollection> {
             if (state.isSuccess) {
               AppRoutes.toThankYou(context);
             } else if (state.error != null) {
+              ScaffoldMessenger.of(context).clearSnackBars();
               ScaffoldMessenger.of(context)
                   .showSnackBar(SnackBar(content: Text(state.error!)));
             }

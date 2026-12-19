@@ -9,6 +9,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   AuthBloc() : super(AuthInitial()) {
     on<GoogleSignInRequested>(((event, emit) async {
+      if (state is AuthLoading) return;
       emit(AuthLoading());
       try {
         final user = await _authService.signInWithGoogle();

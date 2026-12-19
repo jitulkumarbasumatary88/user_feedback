@@ -23,8 +23,8 @@ class ThankYou extends StatelessWidget {
           children: [
             TweenAnimationBuilder<double>(
               tween: Tween(begin: 0.0, end: 1.0),
-              duration: const Duration(milliseconds: 600),
-              curve: Curves.elasticOut,
+              duration: const Duration(milliseconds: 1000),
+              curve: const Interval(0.35, 1.0, curve: Curves.elasticOut),
               builder: (_, val, child) =>
                   Transform.scale(scale: val, child: child),
               child: Icon(
@@ -61,6 +61,7 @@ class ThankYou extends StatelessWidget {
             BlocConsumer<FeedbackBloc, FeedbackState>(
               listener: (context, state) {
                 if (state.exportedFile != null) {
+                  ScaffoldMessenger.of(context).clearSnackBars();
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text(
@@ -69,6 +70,7 @@ class ThankYou extends StatelessWidget {
                     ),
                   );
                 } else if (state.error != null) {
+                  ScaffoldMessenger.of(context).clearSnackBars();
                   ScaffoldMessenger.of(context)
                       .showSnackBar(SnackBar(content: Text(state.error!)));
                 }

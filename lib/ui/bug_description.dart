@@ -139,6 +139,7 @@ class _BugDescriptionState extends State<BugDescription> {
         child: AppButton(
           onTap: () {
             if (selectedIndex == 0 || describeController.text.trim().isEmpty) {
+              ScaffoldMessenger.of(context).clearSnackBars();
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
                   content: Text(
@@ -190,7 +191,9 @@ class _BugDescriptionState extends State<BugDescription> {
         children: [
           Expanded(child: Text(text, style: AppTextStyle.subTitle)),
           AnimatedSwitcher(
-            duration: const Duration(milliseconds: 200),
+            duration: const Duration(milliseconds: 300),
+            transitionBuilder: (child, anim) =>
+                ScaleTransition(scale: anim, child: child),
             child: Icon(
               isSelected
                   ? Icons.radio_button_checked_rounded
